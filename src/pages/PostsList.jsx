@@ -1,24 +1,9 @@
-import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import useFetch from "../hooks/useFetch";
 import { API_URL } from "../api";
 
 export default function PostsList() {
-  const [posts, setPosts] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-
-  useEffect(() => {
-    fetch(API_URL + "/posts")
-      .then((res) => {
-        if (!res.ok) {
-          throw new Error("Ressource introuvable");
-        }
-        return res.json();
-      })
-      .then((json) => setPosts(json))
-      .catch((err) => setError(err.message))
-      .finally(() => setLoading(false));
-  }, []);
+  const { data: posts, loading, error } = useFetch(API_URL + "/posts");
 
   if (loading) return <p>Chargement…</p>;
   if (error) return <p>{error}</p>;

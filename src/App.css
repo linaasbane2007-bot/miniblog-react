@@ -24,3 +24,8 @@ main {
   margin: auto;
   padding: 20px;
 }
+.carte {
+  margin: 12px 0;
+  padding: 16px;
+  border: 1px solid #ccc;
+}

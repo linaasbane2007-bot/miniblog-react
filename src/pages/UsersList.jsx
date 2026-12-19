@@ -1,3 +1,24 @@
+import { Link } from "react-router-dom";
+import useFetch from "../hooks/useFetch";
+import { API_URL } from "../api";
+
 export default function UsersList() {
-  return <h1>Auteurs</h1>;
+  const { data: users, loading, error } = useFetch(API_URL + "/users");
+
+  if (loading) return <p>Chargement…</p>;
+  if (error) return <p>{error}</p>;
+
+  return (
+    <div>
+      <h1>Auteurs</h1>
+      {users.map((user) => (
+        <div key={user.id} className="carte">
+          <h3>{user.name}</h3>
+          <p>{user.email}</p>
+          <p>{user.address.city}</p>
+          <Link to={"/auteurs/" + user.id}>Voir le profil</Link>
+        </div>
+      ))}
+    </div>
+  );
 }
